@@ -1,0 +1,29 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Monitoring {
+  id          String   @id @default(uuid())
+  deviceId    String
+  temperature Float
+  sound       Float
+  status      String   // "Normal", "Warning", "Danger"
+  createdAt   DateTime @default(now())
+
+  @@index([deviceId])
+  @@index([createdAt])
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   // Hashed with bcrypt
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}

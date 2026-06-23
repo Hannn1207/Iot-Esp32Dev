@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-industrial-bg: #f8fafc;
+  --color-industrial-card: #ffffff;
+  --color-industrial-border: #e2e8f0;
+  --color-industrial-border-light: #cbd5e1;
+  --color-industrial-text: #0f172a;
+  --color-industrial-muted: #64748b;
+  
+  --color-industrial-green: #10b981;
+  --color-industrial-green-dim: rgba(16, 185, 129, 0.12);
+  --color-industrial-amber: #d97706;
+  --color-industrial-amber-dim: rgba(217, 119, 6, 0.12);
+  --color-industrial-red: #ef4444;
+  --color-industrial-red-dim: rgba(239, 68, 68, 0.12);
+  
+  --color-industrial-blue: #2563eb;
+  --color-industrial-blue-dim: rgba(37, 99, 235, 0.12);
+}
+
+:root {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Glowing animations for server telemetry status indicators */
+@keyframes glow-green {
+  0%, 100% { box-shadow: 0 0 4px rgba(16, 185, 129, 0.2); }
+  50% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+}
+
+@keyframes glow-amber {
+  0%, 100% { box-shadow: 0 0 4px rgba(217, 119, 6, 0.2); }
+  50% { box-shadow: 0 0 10px rgba(217, 119, 6, 0.4); }
+}
+
+@keyframes glow-red {
+  0%, 100% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.2); }
+  50% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+}
+
+.glow-green {
+  animation: glow-green 2s infinite ease-in-out;
+}
+.glow-amber {
+  animation: glow-amber 2s infinite ease-in-out;
+}
+.glow-red {
+  animation: glow-red 2s infinite ease-in-out;
+}
+
+/* Micro-transition for hover interaction */
+.hover-industrial {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-industrial:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-industrial-border-light);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
